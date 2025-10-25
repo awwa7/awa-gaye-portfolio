@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio – AWA GAYE</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #fff;
+      padding: 60px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+      opacity: 0.3;
+    }
+    
+    header .container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    header h1 {
+      font-size: 3.5em;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      animation: fadeInUp 1s ease-out;
+    }
+    
+    header .subtitle {
+      font-size: 1.4em;
+      margin-bottom: 20px;
+      opacity: 0.9;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+    
+    header .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      animation: fadeInUp 1s ease-out 0.4s both;
+    }
+    
+    header .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.1em;
+    }
+    
+    section {
+      background: rgba(255, 255, 255, 0.95);
+      margin: 30px auto;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    }
+    
+    h2 {
+      color: #2a5298;
+      font-size: 2.2em;
+      font-weight: 600;
+      margin-bottom: 30px;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 2px;
+    }
+    
+    h3 {
+      color: #1e3c72;
+      font-size: 1.5em;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+    
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .skill-category {
+      background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+      padding: 25px;
+      border-radius: 15px;
+      border-left: 5px solid #667eea;
+      transition: transform 0.3s ease;
+    }
+    
+    .skill-category:hover {
+      transform: translateX(10px);
+    }
+    
+    .skill-category strong {
+      color: #1e3c72;
+      font-size: 1.1em;
+      display: block;
+      margin-bottom: 10px;
+    }
+    
+    .project {
+      background: linear-gradient(135deg, #fff 0%, #f8f9ff 100%);
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      border: 1px solid #e0e6ff;
+      transition: all 0.3s ease;
+    }
+    
+    .project:hover {
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      transform: translateY(-3px);
+    }
+    
+    .project h3 {
+      color: #1e3c72;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .project h3::before {
+      content: '🚀';
+      font-size: 1.2em;
+    }
+    
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+    }
+    
+    .tech-tag {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      font-weight: 500;
+    }
+    
+    .experience-item {
+      background: linear-gradient(135deg, #fff 0%, #f8f9ff 100%);
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      border-left: 5px solid #667eea;
+      transition: transform 0.3s ease;
+    }
+    
+    .experience-item:hover {
+      transform: translateX(10px);
+    }
+    
+    .experience-item strong {
+      color: #1e3c72;
+      font-size: 1.2em;
+      display: block;
+      margin-bottom: 10px;
+    }
+    
+    .experience-item ul {
+      margin-left: 20px;
+    }
+    
+    .experience-item li {
+      margin-bottom: 8px;
+      position: relative;
+    }
+    
+    .experience-item li::before {
+      content: '▶';
+      color: #667eea;
+      position: absolute;
+      left: -20px;
+    }
+    
+    .certifications {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .cert-item {
+      background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+    
+    .cert-item:hover {
+      border-color: #667eea;
+      transform: translateY(-5px);
+    }
+    
+    a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    a:hover {
+      color: #764ba2;
+      text-decoration: underline;
+    }
+    
+    footer {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #fff;
+      text-align: center;
+      padding: 40px 0;
+      margin-top: 50px;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.5em;
+      }
+      
+      header .contact-info {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      section {
+        padding: 25px;
+        margin: 20px auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>AWA GAYE</h1>
+      <p class="subtitle">Administration Systèmes, Réseaux & Sécurité | Cybersécurité</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <span>📍</span>
+          <span>Île de France</span>
+        </div>
+        <div class="contact-item">
+          <span>📞</span>
+          <span>06 58 37 02 44</span>
+        </div>
+        <div class="contact-item">
+          <span>✉</span>
+          <a href="mailto:awagaye.g77@gmail.com">awagaye.g77@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span>🔗</span>
+          <a href="https://linkedin.com/in/awa-gaye77">linkedin.com/in/awa-gaye77</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="profil">
+    <h2>Profil</h2>
+    <p>Passionnée par la cybersécurité et titulaire d'un bachelor en "Experte en sécurité des Données, des Systèmes et des Réseaux", je mets en œuvre mes compétences techniques avancées en administration des systèmes, réseaux et cybersécurité. Forte d'une expérience concrète en SOC (Security Operations Center) et en alternance chez des leaders technologiques comme Capgemini et Ibanfirst, je maîtrise les outils de supervision (Splunk, Google SecOps), la détection de menaces et la gestion des incidents de sécurité.</p>
+    
+    <p>Mon expertise couvre l'ensemble de la chaîne de sécurité : de la prévention (Proofpoint, Zscaler) à l'investigation (analyse de logs, forensique), en passant par l'automatisation (Python, Ansible) et la sensibilisation des équipes. Certifiée CRTA et MCRTA, je combine rigueur analytique, créativité technique et passion pour l'innovation afin de protéger et optimiser les environnements informatiques les plus critiques.</p>
+    
+    <p>Curieuse, adaptable et orientée résultats, je souhaite contribuer activement à la transformation digitale sécurisée des organisations, en apportant mon expertise technique et ma vision stratégique dans un environnement professionnel stimulant et en constante évolution.</p>
+  </section>
+
+  <section id="competences">
+    <div class="container">
+      <h2>Compétences techniques</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <strong>🛡️ SIEM & Supervision</strong>
+          Splunk, Google SecOps, Elasticsearch, analyse de logs & détection de menace
+        </div>
+        <div class="skill-category">
+          <strong>📧 Messagerie sécurisée</strong>
+          Proofpoint, Zscaler (ZIA/ZPA)
+        </div>
+        <div class="skill-category">
+          <strong>🔐 IAM</strong>
+          Okta, Cyberark, Google Workspace
+        </div>
+        <div class="skill-category">
+          <strong>🖥️ Systèmes & Réseaux</strong>
+          Active Directory, VMware, Hyper-V
+        </div>
+        <div class="skill-category">
+          <strong>☁️ Cloud</strong>
+          AWS, Azure
+        </div>
+        <div class="skill-category">
+          <strong>⚙️ Automation & Scripts</strong>
+          Python, Bash, Ansible
+        </div>
+        <div class="skill-category">
+          <strong>🎯 Sécurité offensive</strong>
+          Burp Suite, Metasploit, Nmap
+        </div>
+        <div class="skill-category">
+          <strong>📊 GRC</strong>
+          ISO 27001/27005
+        </div>
+        <div class="skill-category">
+          <strong>📜 MooC Methode EBIOS Risk Manager</strong>
+        </div>
+        <div class="skill-category">
+          <strong>🌐 Langues</strong>
+          Anglais C1 (avancé)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <div class="container">
+      <h2>Projets Cybersécurité</h2>
+
+      <div class="project">
+        <h3>Escape Game de Sensibilisation – 2025</h3>
+        <p>J'ai réalisé la partie web du projet en développant une interface avec Python(Flask) d'un jeu interactif permettant aux joueurs de remonter l'origine d'une attaque à travers des énigmes ; support de sensibilisation utilisé en formation SOC (version web et papier).</p>
+        <div class="tech-stack">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Flask</span>
+          <span class="tech-tag">Interface web</span>
+          <span class="tech-tag">Sensibilisation</span>
+        </div>
+      </div>
+
+      <div class="project">
+        <h3>Analyse de logs réseau – 2024</h3>
+        <p>Simulation de trafic légitime/malveillant, collecte Wireshark/tcpdump, détection via script Python.</p>
+        <div class="tech-stack">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Wireshark</span>
+          <span class="tech-tag">tcpdump</span>
+          <span class="tech-tag">Analyse réseau</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <h2>Expériences professionnelles</h2>
+      
+      <div class="experience-item">
+        <strong>🏢 Capgemini – Analyste Sécurité – 12/2024 – 07/2025</strong>
+        <ul>
+          <li>Proofpoint : détection et remédiation des email de phishing (TAP/TRAP, BEC, spear phishing)</li>
+          <li>Zscaler : filtrage web, surveillance réseau</li>
+          <li>Google SecOps : investigation, enrichissement des logs</li>
+          <li>Campagnes de sensibilisation phishing</li>
+        </ul>
+      </div>
+      
+      <div class="experience-item">
+        <strong>🏦 Ibanfirst – Apprentie Cybersécurité – 01/2023 – 09/2024</strong>
+        <ul>
+          <li>Supervision via Splunk, analyse de logs</li>
+          <li>Collaboration à l'optimisation continue des cas d'usage SOC</li>
+          <li>Rédaction de rapports d'analyse et contribution à la veille cybersécurité</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="formation">
+    <div class="container">
+      <h2>Formations et certifications</h2>
+      
+      <div class="experience-item">
+        <strong>🎓 École 2600 – Experte en Sécurité des Données, Systèmes et Réseaux – 2024-2025</strong>
+        <p>(BAC + 3)</p>
+      </div>
+      
+      <div class="experience-item">
+        <strong>🎓 École Européenne de la Cybersécurité – Technicienne Systèmes & Réseaux, opératrice en Cybersécurité – 2022-2024</strong>
+        <p>Titre RNCP Niveau 5 (BAC + 2)</p>
+      </div>
+      
+      <h3>Certifications</h3>
+      <div class="certifications">
+        <div class="cert-item">
+          <h4>🏆 Splunk Core Certified Power User</h4>
+        </div>
+        <div class="cert-item">
+          <h4>🏆 Splunk Core Certified User</h4>
+        </div>
+        <div class="cert-item">
+          <h4>🏆 CRTA (Certified Red Team Analyst)</h4>
+          <p><a href="https://labs.cyberwarfare.live/credential/achievement/68ea335fb88133c94deac67e">Voir le certificat</a></p>
+        </div>
+        <div class="cert-item">
+          <h4>🏆 MCRTA (Multi Cloud Red Team Analyst)</h4>
+          <p><a href="https://labs.cyberwarfare.live/app/mycourse/mcrta/modules">Voir le certificat</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 AWA GAYE | Email : <a href="mailto:awagaye.g77@gmail.com">awagaye.g77@gmail.com</a>
+  </footer>
+
+</body>
+</html>
